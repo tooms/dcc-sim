@@ -103,7 +103,6 @@ describe('addXP', () => {
     const preMaxHP = DERIVED.maxHP(10, 1); // 105
     const c = makeCrawler({ currentHP: preMaxHP });
     const result = addXP(c, 100);
-    const newMax = DERIVED.maxHP(10, 2);
     // currentHP should be clamped to newMax (here it's below, so stays the same)
     expect(result.crawler.currentHP).toBeLessThanOrEqual(result.crawler.maxHP);
   });

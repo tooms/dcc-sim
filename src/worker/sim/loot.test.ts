@@ -15,7 +15,7 @@ import {
   type BoxTierModifiers,
 } from './loot.js';
 import { makeSeedRng } from './rng.js';
-import type { ItemDefinition, EnchantmentDefinition, LootBox } from '../../common/types/item.js';
+import type { ItemDefinition, EnchantmentDefinition } from '../../common/types/item.js';
 
 // ── Mock content pools ────────────────────────────────────────────────────────
 

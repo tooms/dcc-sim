@@ -86,7 +86,7 @@ async function flushStore<S extends StoreName>(
   map: Map<string, DccSchema[S]['value']>,
 ): Promise<void> {
   if (map.size === 0) return;
-  const tx = db.transaction(store, 'readwrite');
+  const tx = db.transaction(store as never, 'readwrite');
   for (const record of map.values()) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     tx.store.put(record as any);

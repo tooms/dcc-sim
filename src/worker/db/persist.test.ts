@@ -5,7 +5,7 @@
  * implementation — no browser required, works in Vitest's Node env.
  */
 import 'fake-indexeddb/auto';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { openDccDB } from './db.js';
 import { GameCache } from './cache.js';
 import { seedCache, loadRunFromDB, snapshotFromCache, saveAndFlush } from './persist.js';

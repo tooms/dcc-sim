@@ -101,7 +101,7 @@ describe('filterEligibleEvents', () => {
   });
 
   it('filters based on has_companion condition', () => {
-    const evt = makeEvent({ conditions: [{ type: 'has_companion', value: true }] });
+    const evt = makeEvent({ conditions: [{ type: 'has_companion', value: 1 }] });
     const withCompanion: EventContext = { ...BASE_CTX, hasCompanion: true };
     expect(filterEligibleEvents([evt], BASE_CTX)).toHaveLength(0);
     expect(filterEligibleEvents([evt], withCompanion)).toHaveLength(1);
@@ -169,7 +169,7 @@ describe('resolveEvent', () => {
         {
           id: 'impossible',
           label: 'Need companion',
-          conditions: [{ type: 'has_companion', value: true }],
+          conditions: [{ type: 'has_companion', value: 1 }],
           outcome: makeOutcome('loot_box'),
         },
       ],

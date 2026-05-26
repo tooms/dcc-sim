@@ -16,29 +16,75 @@ import type { ContentBundle } from './engine.js';
 
 // ── Globals ───────────────────────────────────────────────────────────────────
 
-declare const self: SharedWorkerGlobalScope;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const sharedSelf = self as any;
 
 /** All currently-connected tab ports. */
 const ports: MessagePort[] = [];
 
-/** Stub content bundle — replaced by real JSON loader in Stage 6. */
+/**
+ * Stub content bundle — replaced by real JSON loader in Stage 6.
+ * Minimal enemies and items so Floor 1 has actual encounters.
+ */
 const CONTENT: ContentBundle = {
-  itemPool: [],
   enchantmentPool: [],
-  enemyPool: [],
   eventPool: [],
+  itemPool: [
+    {
+      id: 'rusty_knife', name: 'Rusty Knife', slot: 'weapon',
+      tiersAvailable: ['common'], floorRange: [1, 5], baseStats: {},
+      damageType: 'physical_slash', enchantmentSlots: {}, description: 'A knife.',
+      flavourText: 'Rusty.', classAffinity: [], broadcastEffect: null,
+      isConsumable: false, maxStack: 1, craftable: false,
+    },
+    {
+      id: 'health_potion', name: 'Health Potion', slot: 'consumable',
+      tiersAvailable: ['common'], floorRange: [1, 10], baseStats: { heal: 30 },
+      damageType: null, enchantmentSlots: {}, description: 'Restores HP.',
+      flavourText: 'Smells like fruit.', classAffinity: [], broadcastEffect: null,
+      isConsumable: true, maxStack: 10, craftable: false,
+    },
+  ],
+  enemyPool: [
+    {
+      id: 'giant_rat', name: 'Giant Rat', archetype: 'swarmer',
+      floorRange: [1, 3], stats: { hp: 10, attack: 4, defence: 0, speed: 6 },
+      damageType: 'physical_pierce', abilities: [], lootTableId: 'floor1_common',
+      xpValue: 20, goldValue: 5, viewerAppeal: 1,
+      flavourText: 'It hisses.', isElite: false, isBoss: false, statusImmunities: [],
+    },
+    {
+      id: 'goblin_scout', name: 'Goblin Scout', archetype: 'stalker',
+      floorRange: [1, 4], stats: { hp: 15, attack: 6, defence: 2, speed: 7 },
+      damageType: 'physical_slash', abilities: [], lootTableId: 'floor1_uncommon',
+      xpValue: 35, goldValue: 12, viewerAppeal: 2,
+      flavourText: 'Wearing a tiny hat.', isElite: false, isBoss: false, statusImmunities: [],
+    },
+    {
+      id: 'skeleton_warrior', name: 'Skeleton Warrior', archetype: 'construct',
+      floorRange: [1, 5], stats: { hp: 20, attack: 8, defence: 4, speed: 4 },
+      damageType: 'physical_blunt', abilities: [], lootTableId: 'floor1_uncommon',
+      xpValue: 50, goldValue: 8, viewerAppeal: 3,
+      flavourText: 'Bones rattle.', isElite: false, isBoss: false, statusImmunities: ['poisoned', 'bleeding'],
+    },
+    {
+      id: 'floor1_boss', name: 'Floor Guardian', archetype: 'brute',
+      floorRange: [1, 1], stats: { hp: 80, attack: 14, defence: 6, speed: 3 },
+      damageType: 'physical_blunt', abilities: [], lootTableId: 'floor1_boss',
+      xpValue: 300, goldValue: 100, viewerAppeal: 10,
+      flavourText: 'It guards the stairwell.', isElite: true, isBoss: true, statusImmunities: [],
+    },
+  ],
 };
 
 // Engine and DB are initialised lazily on first command
 let engine: SimEngine | null = null;
-let dbReady = false;
 
 async function ensureEngine(seed: number): Promise<SimEngine> {
   if (!engine) {
     engine = new SimEngine(seed);
     const db = await openDccDB();
     engine.setDB(db);
-    dbReady = true;
   }
   return engine;
 }
@@ -145,7 +191,7 @@ async function handleMessage(
 
 // ── SharedWorker connection handler ──────────────────────────────────────────
 
-self.onconnect = (event: MessageEvent) => {
+sharedSelf.onconnect = (event: MessageEvent) => {
   const port = event.ports[0];
   ports.push(port);
 

@@ -15,7 +15,7 @@ import type { StrategyProfile } from '../../common/types/floor.js';
 import type { Companion } from '../../common/types/companion.js';
 import type { RNG } from './rng.js';
 import { rollD20, rollDice, rollDie } from './rng.js';
-import { statMod, calcDodgeChance, buildCombatStats, resolveConditionalModifiers } from './stats.js';
+import { statMod, buildCombatStats, resolveConditionalModifiers } from './stats.js';
 import { TIME_COSTS } from '../../common/constants.js';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -85,7 +85,6 @@ export interface CombatResult {
 const CRIT_ROLL_THRESHOLD = 19;    // d20 roll of 19 or 20 = crit
 const CRIT_DAMAGE_MULTIPLIER = 1.5;
 const MAX_ROUNDS = 50;             // safety cap — a fight can't go forever
-const BASE_FLEE_ROLL = 10;         // flee attempt d20 threshold
 
 // Viewer delta (approximate) per combat outcome — fan-canon
 const VIEWER_DELTA = {

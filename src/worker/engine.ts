@@ -279,7 +279,7 @@ export class SimEngine {
 
   private runExplore(
     run: Run,
-    crawler: Crawler,
+    _crawler: Crawler,
     floor: FloorRecord,
     content: ContentBundle,
   ): TickResult {
@@ -336,7 +336,7 @@ export class SimEngine {
     };
   }
 
-  private runStairwellSearch(run: Run, crawler: Crawler, floor: FloorRecord): TickResult {
+  private runStairwellSearch(run: Run, _crawler: Crawler, floor: FloorRecord): TickResult {
     const floorDef = FLOOR_DATA[floor.floorNum - 1];
     const floorDefForSearch = floorDef
       ? { stairwellsRequireUnlock: floorDef.stairwellsRequireUnlock }
@@ -403,8 +403,8 @@ export class SimEngine {
 
   private endRun(
     run: Run,
-    crawler: Crawler,
-    floor: FloorRecord,
+    _crawler: Crawler,
+    _floor: FloorRecord,
     status: RunStatus,
     cause: string | null,
     timeSpentSeconds: number,

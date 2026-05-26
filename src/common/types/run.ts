@@ -1,4 +1,7 @@
 // ─── Run types ────────────────────────────────────────────────────────────────
+import type { Crawler } from './crawler.js';
+import type { FloorRecord } from './floor.js';
+import type { Item, LootBox } from './item.js';
 
 export type RunStatus = 'active' | 'dead' | 'won' | 'exited'; // exited = Exit Deal
 
@@ -30,4 +33,13 @@ export interface Run {
   isDesperadoMember: boolean;
   activeSponsorContractIds: string[];
   settings: RunSettings;
+}
+
+/** Full in-memory state snapshot for one run — passed between worker and UI. */
+export interface RunSnapshot {
+  run: Run;
+  crawler: Crawler;
+  floorRecords: FloorRecord[];
+  items: Item[];
+  lootBoxes: LootBox[];
 }

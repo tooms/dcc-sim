@@ -10,23 +10,11 @@
  *   - snapshotFromCache()   — materialise a RunSnapshot from in-memory cache
  *   - saveAndFlush()        — write cache → IDB and return the current snapshot
  */
-import type { Run } from '../../common/types/run.js';
-import type { Crawler } from '../../common/types/crawler.js';
-import type { FloorRecord } from '../../common/types/floor.js';
-import type { Item, LootBox } from '../../common/types/item.js';
+import type { RunSnapshot } from '../../common/types/run.js';
 import type { GameCache } from './cache.js';
 import type { DccDB } from './db.js';
 
-// ── Types ─────────────────────────────────────────────────────────────────────
-
-/** Everything needed to resume or review a run. */
-export interface RunSnapshot {
-  run: Run;
-  crawler: Crawler;
-  floorRecords: FloorRecord[];
-  items: Item[];
-  lootBoxes: LootBox[];
-}
+export type { RunSnapshot };
 
 // ── Cache seeding ─────────────────────────────────────────────────────────────
 

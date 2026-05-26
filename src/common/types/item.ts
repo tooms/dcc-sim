@@ -62,6 +62,21 @@ export interface ItemDefinition {
   craftable: boolean;
 }
 
+/** Enchantment definition loaded from content — describes what can be rolled. */
+export interface EnchantmentDefinition {
+  id: string;
+  name: string;
+  /** Which equipment slots this enchantment can appear on. Empty = any non-consumable slot. */
+  eligibleSlots: ItemSlot[];
+  statModifiers: Record<string, number>;
+  specialEffect: string | null;
+  broadcastEffect: string | null;
+  /** Minimum item tier required for this enchantment to be offered. */
+  minTier: ItemTier;
+  /** Relative draw weight (higher = more common). */
+  weight: number;
+}
+
 /** A loot box — rolled against an item table when opened. */
 export interface LootBox {
   id: string;
